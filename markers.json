@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Mujib",
+    "lat": 4.4539,
+    "lng": 97.9675,
+    "color": "#38bdf8",
+    "note": "Lokasi Mujib"
+  },
+  {
+    "name": "Hafiz",
+    "lat": 4.46,
+    "lng": 97.98,
+    "color": "#a78bfa",
+    "note": "Lokasi Hafiz"
+  },
+  {
+    "name": "Firman",
+    "lat": 5.53316,
+    "lng": 95.369579,
+    "color": "#f0f0f0",
+    "note": "Lokasi Firman"
+  },
+  {
+    "name": "Mujib",
+    "lat": 5.5536,
+    "lng": 95.317,
+    "color": "#38bdf8",
+    "note": "Masjid Raya Baitulrahman"
+  }
+]
