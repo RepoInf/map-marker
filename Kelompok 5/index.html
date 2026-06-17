@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Custom Marker Map - Kelompok 5</title>
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Data Marker -->
+    <script src="mark.js"></script>
+
+    <!-- Main Script -->
+    <script>
+      const map = L.map("map").setView([5.5483, 95.3238], 13);
+
+      const light = L.tileLayer(
+        "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+      );
+
+      const dark = L.tileLayer(
+        "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+      );
+
+      const voyager = L.tileLayer(
+        "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+      );
+
+      const satellite = L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+      );
+
+      // default layer
+      voyager.addTo(map);
+
+      // layer control
+      L.control.layers({
+        Light: light,
+        Dark: dark,
+        Voyager: voyager,
+        Satellite: satellite,
+      }).addTo(map);
+
+      function createIcon(color) {
+        return L.divIcon({
+          className: "",
+          html: `<div style="
+            background:${color};
+            width:20px;
+            height:20px;
+            border-radius:50%;
+            border:3px solid white;
+            box-shadow:0 0 5px rgba(0,0,0,0.5);
+          "></div>`,
+          iconSize: [20, 20],
+          iconAnchor: [10, 10],
+        });
+      }
+
+      const icons = {
+        muadz: createIcon("red"),
+        riyan: createIcon("blue"),
+        hizqil: createIcon("green"),
+      };
+
+      if (Array.isArray(markers)) {
+        markers.forEach((m) => {
+          if (!m.lat || !m.lng) return;
+
+          const marker = L.marker([m.lat, m.lng], {
+            icon: icons[m.owner] || undefined,
+          }).addTo(map);
+
+          // popup (klik)
+          if (m.popup) {
+            marker.bindPopup(m.popup);
+
+            // hover → buka
+            marker.on("mouseover", function () {
+              this.openPopup();
+            });
+
+            // keluar → tutup
+            marker.on("mouseout", function () {
+              this.closePopup();
+            });
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
